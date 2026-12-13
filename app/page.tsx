@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroWhisk } from "@/components/HeroWhisk";
 import { Showcase } from "@/components/Showcase";
+import { Portfolio } from "@/components/Portfolio";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
 
@@ -46,6 +47,8 @@ export default function Home() {
         </section>
 
         <Showcase />
+
+        <Portfolio />
 
         <section id="approach" className="approach">
           <div className="wrap">
