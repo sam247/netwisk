@@ -53,7 +53,7 @@ const slides = [
   },
 ];
 
-export function HeroCarousel() {
+export function Showcase() {
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
 
@@ -75,19 +75,19 @@ export function HeroCarousel() {
   };
 
   return (
-    <section id="top" className="hero">
-      <div className="wrap hero-head">
-        <h1>
+    <section id="companies" className="showcase">
+      <div className="wrap showcase-head">
+        <h2 className="showcase-title">
           Software that does one job brilliantly.{" "}
           <span>Netwisk builds, owns and runs focused companies for people work, compliance and trust.</span>
-        </h1>
-        <div className="hero-ctrl">
+        </h2>
+        <div className="showcase-ctrl">
           <button type="button" className="arrow-btn" aria-label="Previous" onClick={() => go(-1)} disabled={idx === 0}><Chevron dir="l" /></button>
           <button type="button" className="arrow-btn" aria-label="Next" onClick={() => go(1)} disabled={idx >= slides.length - 1}><Chevron dir="r" /></button>
-          <a href="#companies" className="btn btn-light btn-sq">Our companies <Chevron dir="r" /></a>
+          <a href="#contact" className="btn btn-light btn-sq">Talk to us <Chevron dir="r" /></a>
         </div>
       </div>
-      <div className="hero-rail">
+      <div className="showcase-rail">
         <div>
           <div className="slides" ref={track}>
             {slides.map((s) => (
