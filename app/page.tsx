@@ -1,6 +1,7 @@
 import { Logo } from "@/components/Logo";
 import { HeroWhisk } from "@/components/HeroWhisk";
 import { WhiskTilt } from "@/components/WhiskTilt";
+import { Footer } from "@/components/Footer";
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
@@ -109,12 +110,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-in">
-          <Logo height={20} animate={false} />
-          <span>© 2026 Netwisk. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
