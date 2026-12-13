@@ -196,11 +196,21 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .p-art-2 svg { width: 100%; height: 75%; }
 .principle:hover .p-art-0 b:nth-child(3), .principle:hover .p-art-1 b:last-child { box-shadow: 0 0 28px rgba(47,191,122,.45); }
 
-.contact { position: relative; overflow: hidden; }
-.contact-glow { position: absolute; left: 50%; top: 100%; width: 900px; height: 600px; transform: translate(-50%, -55%); background: radial-gradient(ellipse, rgba(47,191,122,.28), transparent 60%); }
-.contact-in { position: relative; padding-block: 128px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.contact h2 { font-size: clamp(36px, 5vw, 68px); letter-spacing: -.04em; }
-.contact .sub { margin: 20px 0 36px; }
+.contact { padding-block: 0 112px; }
+.contact-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding: 64px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.contact-glow { position: absolute; left: -10%; bottom: -60%; width: 900px; height: 600px; background: radial-gradient(ellipse, rgba(47,191,122,.22), transparent 60%); pointer-events: none; }
+.contact-copy { position: relative; }
+.contact-copy .mono { margin: 0 0 16px; }
+.contact h2 { font-size: clamp(34px, 4.4vw, 60px); letter-spacing: -.04em; font-weight: 600; line-height: 1.02; }
+.contact .sub { margin: 20px 0 32px; }
+.contact-topics { position: relative; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.contact-topics li { border-bottom: 1px solid var(--line); }
+.contact-topics a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 4px; color: var(--muted); transition: color .15s, padding .2s; }
+.contact-topics strong { display: block; color: var(--white); font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.contact-topics em { font-style: normal; font-size: 14px; }
+.contact-topics a:hover { color: var(--jade); padding-left: 10px; }
+.contact-topics a:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 900px) { .contact-card { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; } }
 
 .footer { border-top: 1px solid var(--line); background: var(--bg); font-size: 14px; }
 .footer-top { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding-block: 64px 48px; }

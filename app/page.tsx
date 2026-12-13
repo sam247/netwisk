@@ -73,11 +73,30 @@ export default function Home() {
         </section>
 
         <section id="contact" className="contact">
-          <div className="contact-glow" aria-hidden="true" />
-          <div className="wrap contact-in">
-            <h2>Building something focused?</h2>
-            <p className="sub">Partnerships, acquisitions or a conversation about what we do next.</p>
-            <a href="mailto:hello@netwisk.com" className="btn btn-light btn-xl">hello@netwisk.com <Arrow /></a>
+          <div className="wrap">
+            <div className="contact-card">
+              <div className="contact-glow" aria-hidden="true" />
+              <div className="contact-copy">
+                <p className="mono jade">Contact</p>
+                <h2>Building something focused?</h2>
+                <p className="sub">Partnerships, acquisitions or a conversation about what we do next. We reply to every message.</p>
+                <a href="mailto:hello@netwisk.com" className="btn btn-light btn-lg">hello@netwisk.com <Arrow /></a>
+              </div>
+              <ul className="contact-topics">
+                {[
+                  ["Acquisitions", "Selling a focused software business?", "Acquisition enquiry"],
+                  ["Partnerships", "Integrations, resellers and joint work", "Partnership enquiry"],
+                  ["Press", "Interviews, facts and brand assets", "Press enquiry"],
+                ].map(([t, d, subj]) => (
+                  <li key={t}>
+                    <a href={`mailto:hello@netwisk.com?subject=${encodeURIComponent(subj)}`}>
+                      <span><strong>{t}</strong><em>{d}</em></span>
+                      <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </main>
