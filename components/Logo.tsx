@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type React from "react";
 const LETTERS = [
   "M23.05 39.25V62H12.5V22.7H22.45L22.62 32.5H21.99Q23.54 27.58 26.69 24.89Q29.83 22.2 34.82 22.2Q38.9 22.2 41.94 23.98Q44.98 25.75 46.65 29.08Q48.32 32.4 48.32 37V62H37.78V38.83Q37.78 35.18 35.9 33.1Q34.02 31.03 30.68 31.03Q28.46 31.03 26.72 31.99Q24.98 32.96 24.01 34.79Q23.05 36.62 23.05 39.25Z",
@@ -11,8 +12,19 @@ const LETTERS = [
 
 /** netwisk wordmark: outlined Inter Bold letters, jade whisk that draws on load. */
 export function Logo({ height = 24, animate = true }: { height?: number; animate?: boolean }) {
+  const glow = `nw-glow${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg viewBox="4 0 272 80" height={height} role="img" aria-label="netwisk" className={animate ? "logo logo-anim" : "logo"}>
+      <defs>
+        <filter id={glow} x="150" y="-10" width="60" height="40" filterUnits="userSpaceOnUse">
+          <feGaussianBlur stdDeviation="2.6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
       <g fill="currentColor">
         {LETTERS.map((d, i) => (
           <path key={i} d={d} className="nl" style={{ "--i": i } as React.CSSProperties} />
@@ -22,6 +34,7 @@ export function Logo({ height = 24, animate = true }: { height?: number; animate
         className={animate ? "whisk-draw nw" : "nw"}
         d="M174.6 14c3.2-5.4 8.7-7.4 14.2-5.4"
         pathLength={1}
+        filter={`url(#${glow})`}
         fill="none"
         style={{ stroke: "var(--jade)" }}
         strokeWidth={6.5}
