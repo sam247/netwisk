@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { HeroWhisk } from "@/components/HeroWhisk";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
 
@@ -21,31 +21,8 @@ export default function Home() {
       <Header />
 
       <main>
-        <section id="top" className="hero">
-          <WhiskTilt />
-          <div className="wrap">
-            <div className="hero-frame">
-              <span className="plus tl" aria-hidden="true" /><span className="plus tr" aria-hidden="true" />
-              <span className="plus bl" aria-hidden="true" /><span className="plus br" aria-hidden="true" />
-              <div className="grid-bg" aria-hidden="true" />
-              <HeroWhisk />
-              <div className="hero-in">
-                <p className="pill"><span>Holding company</span><em>Disclosurely · Appraisal Software</em></p>
-                <h1>Software that does one job brilliantly.</h1>
-                <p className="lead">Netwisk builds, owns and runs focused software companies for people work, compliance and trust.</p>
-                <div className="actions">
-                  <a href="#companies" className="btn btn-light btn-lg">See our companies <Arrow /></a>
-                  <a href="#contact" className="btn btn-ghost btn-lg">Talk to us</a>
-                </div>
-              </div>
-            </div>
-            <div className="hero-strip">
-              <a href="https://disclosurely.com"><strong>Disclosurely</strong><span className="mono">Speak-up reporting</span></a>
-              <a href="#companies"><strong>Appraisal Software</strong><span className="mono">Performance reviews</span></a>
-              <a href="#contact"><strong>Your company?</strong><span className="mono">We&apos;re acquiring</span></a>
-            </div>
-          </div>
-        </section>
+        <HeroCarousel />
+        <WhiskTilt />
 
         <section id="companies" className="wrap section">
           <h2>Our companies</h2>
