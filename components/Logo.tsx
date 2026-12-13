@@ -1,3 +1,4 @@
+import type React from "react";
 const LETTERS = [
   "M23.05 39.25V62H12.5V22.7H22.45L22.62 32.5H21.99Q23.54 27.58 26.69 24.89Q29.83 22.2 34.82 22.2Q38.9 22.2 41.94 23.98Q44.98 25.75 46.65 29.08Q48.32 32.4 48.32 37V62H37.78V38.83Q37.78 35.18 35.9 33.1Q34.02 31.03 30.68 31.03Q28.46 31.03 26.72 31.99Q24.98 32.96 24.01 34.79Q23.05 36.62 23.05 39.25Z",
   "M71.88 62.77Q65.87 62.77 61.51 60.31Q57.15 57.85 54.81 53.32Q52.47 48.78 52.47 42.56Q52.47 36.48 54.79 31.91Q57.11 27.34 61.37 24.77Q65.62 22.2 71.35 22.2Q75.22 22.2 78.56 23.43Q81.9 24.66 84.43 27.14Q86.96 29.62 88.38 33.35Q89.81 37.07 89.81 42.14V45.09H56.8V38.48H84.64L79.72 40.24Q79.72 37.18 78.79 34.91Q77.85 32.64 76.01 31.4Q74.16 30.15 71.46 30.15Q68.71 30.15 66.8 31.41Q64.88 32.68 63.9 34.84Q62.91 37 62.91 39.78V44.46Q62.91 47.87 64.06 50.19Q65.2 52.51 67.26 53.67Q69.31 54.83 72.05 54.83Q73.92 54.83 75.43 54.3Q76.94 53.77 78.01 52.74Q79.09 51.7 79.65 50.19L89.21 51.98Q88.26 55.21 85.91 57.66Q83.55 60.1 80.02 61.44Q76.48 62.77 71.88 62.77Z",
@@ -11,14 +12,14 @@ const LETTERS = [
 /** netwisk wordmark: outlined Inter Bold letters, jade whisk that draws on load. */
 export function Logo({ height = 24, animate = true }: { height?: number; animate?: boolean }) {
   return (
-    <svg viewBox="4 0 272 80" height={height} role="img" aria-label="netwisk" className="logo">
+    <svg viewBox="4 0 272 80" height={height} role="img" aria-label="netwisk" className={animate ? "logo logo-anim" : "logo"}>
       <g fill="currentColor">
         {LETTERS.map((d, i) => (
-          <path key={i} d={d} />
+          <path key={i} d={d} className="nl" style={{ "--i": i } as React.CSSProperties} />
         ))}
       </g>
       <path
-        className={animate ? "whisk-draw" : undefined}
+        className={animate ? "whisk-draw nw" : "nw"}
         d="M174.6 14c3.2-5.4 8.7-7.4 14.2-5.4"
         pathLength={1}
         fill="none"
