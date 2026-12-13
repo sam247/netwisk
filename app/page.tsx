@@ -31,7 +31,6 @@ export default function Home() {
               <div className="grid-bg" aria-hidden="true" />
               <HeroWhisk />
               <div className="hero-in">
-                <p className="pill"><span>Holding company</span><em>Disclosurely · Appraisal Software</em></p>
                 <h1>Software that does one job brilliantly.</h1>
                 <p className="lead">Netwisk builds, owns and runs focused software companies for people work, compliance and trust.</p>
                 <div className="actions">
