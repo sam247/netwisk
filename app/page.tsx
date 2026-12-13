@@ -26,8 +26,6 @@ export default function Home() {
           <WhiskTilt />
           <div className="wrap">
             <div className="hero-frame">
-              <span className="plus tl" aria-hidden="true" /><span className="plus tr" aria-hidden="true" />
-              <span className="plus bl" aria-hidden="true" /><span className="plus br" aria-hidden="true" />
               <div className="grid-bg" aria-hidden="true" />
               <HeroWhisk />
               <div className="hero-in">
@@ -50,14 +48,27 @@ export default function Home() {
         <Showcase />
 
         <section id="approach" className="approach">
-          <div className="wrap principles">
-            {principles.map((p) => (
-              <div key={p.tag}>
-                <p className="mono jade">{p.tag}</p>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
-            ))}
+          <div className="wrap">
+            <h2 className="showcase-title approach-title">
+              How we work.{" "}
+              <span>Small, focused companies on shared rails, owned for the long term.</span>
+            </h2>
+            <div className="principles">
+              {principles.map((p, i) => (
+                <article key={p.tag} className="principle">
+                  <div className={`p-art p-art-${i}`} aria-hidden="true">
+                    {i === 0 && <><b /><b /><b /><i /></>}
+                    {i === 1 && <><b /><b /><b /></>}
+                    {i === 2 && (
+                      <svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 70 C40 66 60 58 90 48 S150 20 200 8" fill="none" stroke="var(--jade)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" /><path d="M0 70 C40 66 60 58 90 48 S150 20 200 8 V80 H0Z" fill="url(#p-fill)" /><defs><linearGradient id="p-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgba(47,191,122,.35)" /><stop offset="1" stopColor="rgba(47,191,122,0)" /></linearGradient></defs></svg>
+                    )}
+                  </div>
+                  <p className="mono jade">{String(i + 1).padStart(2, "0")} · {p.tag}</p>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
