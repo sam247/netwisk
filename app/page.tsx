@@ -3,6 +3,7 @@ import { HeroWhisk } from "@/components/HeroWhisk";
 import { Showcase } from "@/components/Showcase";
 import { Portfolio } from "@/components/Portfolio";
 import { Quote } from "@/components/Quote";
+import { ContactForm } from "@/components/ContactForm";
 import { Platform, Numbers } from "@/components/Platform";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
@@ -90,29 +91,21 @@ export default function Home() {
         </section>
 
         <section id="contact" className="contact">
-          <div className="wrap">
-            <div className="contact-card">
-              <div className="contact-glow" aria-hidden="true" />
-              <div className="contact-copy">
-                <p className="mono jade">Contact</p>
-                <h2>Building something focused?</h2>
-                <p className="sub">Partnerships, acquisitions or a conversation about what we do next. We reply to every message.</p>
-                <a href="mailto:hello@netwisk.com" className="btn btn-light btn-lg">hello@netwisk.com <Arrow /></a>
-              </div>
-              <ul className="contact-topics">
-                {[
-                  ["Acquisitions", "Selling a focused software business?", "Acquisition enquiry"],
-                  ["Partnerships", "Integrations, resellers and joint work", "Partnership enquiry"],
-                  ["Press", "Interviews, facts and brand assets", "Press enquiry"],
-                ].map(([t, d, subj]) => (
-                  <li key={t}>
-                    <a href={`mailto:hello@netwisk.com?subject=${encodeURIComponent(subj)}`}>
-                      <span><strong>{t}</strong><em>{d}</em></span>
-                      <Arrow />
-                    </a>
-                  </li>
-                ))}
+          <div className="wrap contact-grid">
+            <div className="contact-copy">
+              <p className="mono jade">Contact</p>
+              <h2>Building something focused?</h2>
+              <p className="sub">Selling a software business, looking to partner, or just want to talk about what we do next. Tell us a little and we&apos;ll get back to you.</p>
+              <ul className="contact-points">
+                <li><b>Acquisitions</b><span>Focused software businesses with loyal customers.</span></li>
+                <li><b>Partnerships</b><span>Integrations, resellers and joint work.</span></li>
+                <li><b>Press</b><span>Interviews, facts and brand assets.</span></li>
               </ul>
+              <a href="mailto:hello@netwisk.com" className="text-link">Or email hello@netwisk.com <Arrow /></a>
+            </div>
+            <div className="contact-form-wrap">
+              <div className="contact-glow" aria-hidden="true" />
+              <ContactForm />
             </div>
           </div>
         </section>
