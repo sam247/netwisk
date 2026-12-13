@@ -1,4 +1,4 @@
-import { Logo } from "@/components/Logo";
+import { Header } from "@/components/Header";
 import { HeroWhisk } from "@/components/HeroWhisk";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
@@ -18,17 +18,7 @@ const principles = [
 export default function Home() {
   return (
     <>
-      <header className="nav">
-        <nav className="wrap nav-in" aria-label="Main">
-          <a href="#top" className="brand"><Logo /></a>
-          <div className="nav-links">
-            <a href="#companies">Companies</a>
-            <a href="#approach">Approach</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <a href="#contact" className="btn btn-light">Get in touch</a>
-        </nav>
-      </header>
+      <Header />
 
       <main>
         <section id="top" className="hero">

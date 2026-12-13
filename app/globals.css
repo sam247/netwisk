@@ -42,9 +42,39 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav-in { height: 64px; display: flex; align-items: center; gap: 32px; }
-.nav-links { display: flex; gap: 28px; flex: 1; font-size: 15px; color: var(--muted); }
-.nav-links a:hover { color: var(--white); }
-@media (max-width: 640px) { .nav-links { display: none; } .nav-in { justify-content: space-between; } }
+.nav-links { display: flex; gap: 4px; flex: 1; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.nav-links li { position: relative; }
+.nav-trigger { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color .15s, background .15s; }
+.nav-trigger svg { transition: transform .2s; }
+.nav-trigger:hover, .has-menu:hover .nav-trigger, .has-menu:focus-within .nav-trigger { color: var(--white); background: #1a1a1a; }
+.has-menu:hover .nav-trigger svg, .has-menu:focus-within .nav-trigger svg { transform: rotate(180deg); }
+.nav-trigger:focus-visible, .menu-item:focus-visible, .burger:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+.menu { position: absolute; top: 100%; left: 0; margin-top: 12px; width: 320px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.menu::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px; }
+.has-menu:hover .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; transform: none; }
+.menu-item { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 8px; }
+.menu-item:hover { background: #161616; }
+.menu-icon { flex: none; width: 36px; height: 36px; border: 1px solid #262626; border-radius: 8px; background: radial-gradient(circle at 30% 30%, rgba(47,191,122,.35), #111 70%); }
+.menu-item strong { display: block; font-weight: 500; color: var(--white); }
+.menu-item em { font-style: normal; font-size: 13px; color: var(--muted); }
+.menu-item:hover .menu-icon { border-color: var(--jade); }
+.nav-cta { display: flex; gap: 8px; }
+.btn-sm { min-height: 32px; height: 32px; padding: 0 12px; font-size: 14px; }
+.burger { display: none; width: 40px; height: 40px; border: 1px solid #333; border-radius: 999px; background: none; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.burger i { width: 14px; height: 1.5px; background: var(--white); transition: transform .2s; }
+.nav-open .burger i:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav-open .burger i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.mobile-menu { display: none; }
+@media (max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-in { justify-content: space-between; }
+  .burger { display: flex; }
+  .mobile-menu { display: flex; flex-direction: column; gap: 24px; height: calc(100dvh - 64px); overflow-y: auto; padding-block: 24px 40px; }
+  .mobile-menu > div { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .mobile-menu .mono { margin: 0 0 4px; }
+  .mobile-menu > div a { padding: 8px 0; font-size: 17px; color: var(--ink); }
+  .mobile-menu .btn { justify-content: center; }
+}
 
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
