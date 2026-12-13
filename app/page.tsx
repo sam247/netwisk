@@ -47,13 +47,13 @@ export default function Home() {
           </div>
         </section>
 
-        <Showcase />
-
         <Portfolio />
 
         <Platform />
 
         <Numbers />
+
+        <Showcase />
 
         <section id="approach" className="approach">
           <div className="wrap">

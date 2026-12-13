@@ -98,7 +98,7 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .hero-strip a:focus-visible { outline: 2px solid var(--jade); outline-offset: -2px; }
 
 /* Showcase carousel */
-.showcase { position: relative; overflow-x: clip; margin-top: var(--section); border-block: 1px solid var(--line); }
+.showcase { position: relative; overflow-x: clip; border-block: 1px solid var(--line); }
 .showcase-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-block: 56px 48px; }
 .showcase-title { position: relative; padding-left: 32px; max-width: 820px; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; text-wrap: pretty; }
 .showcase-title::before { content: ""; position: absolute; left: 0; top: .2em; height: 1em; width: 2px; background: var(--jade); }
@@ -249,7 +249,7 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 }
 
 /* Portfolio */
-.portfolio { border-bottom: 1px solid var(--line); }
+.portfolio { margin-top: var(--section); border-block: 1px solid var(--line); }
 .portfolio-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px; padding-block: 16px; }
 .portfolio-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 24px 8px; }
 .portfolio-copy h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500; color: var(--muted); max-width: 16em; }
