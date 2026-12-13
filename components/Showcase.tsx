@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type React from "react";
 import { HeroWhisk } from "@/components/HeroWhisk";
 
 const Chevron = ({ dir }: { dir: "l" | "r" }) => (
@@ -9,38 +10,37 @@ const Chevron = ({ dir }: { dir: "l" | "r" }) => (
   </svg>
 );
 
-const slides = [
+type Slide = {
+  key: string;
+  brand: React.ReactNode;
+  title: string;
+  facts: [string, string][];
+  cta: string;
+  href: string;
+  art: React.ReactNode;
+  photo?: boolean;
+};
+
+const slides: Slide[] = [
   {
     key: "disclosurely",
-    brand: "Disclosurely",
+    brand: <img src="/companies/disclosurely-logo.png" alt="Disclosurely" className="slide-logo" />,
     title: "Speak-up reporting that people actually trust.",
-    facts: [["Anonymous", "Two-way chat with reporters"], ["Encrypted", "Every report, by default"]],
+    facts: [["100+", "Customers"], ["5★", "Rated on G2"]],
     cta: "Visit disclosurely.com",
     href: "https://disclosurely.com",
-    art: (
-      <div className="mock mock-lg">
-        <div className="mock-top"><span>REPORT #A-1042</span><span className="ok">● Encrypted</span></div>
-        <strong>Concern raised anonymously</strong>
-        <i style={{ width: "85%" }} /><i style={{ width: "60%" }} /><i style={{ width: "72%" }} />
-        <div className="tags"><span>Triage</span><span>Two-way chat</span></div>
-      </div>
-    ),
+    art: <img src="/companies/disclosurely-photo.webp" alt="" loading="lazy" />,
+    photo: true,
   },
   {
-    key: "appraisal",
-    brand: "Appraisal Software",
-    title: "Performance reviews that managers actually finish.",
-    facts: [["Goals", "Set, tracked and reviewed"], ["Sign-off", "One cycle, start to finish"]],
-    cta: "See Appraisal Software",
-    href: "#companies",
-    art: (
-      <div className="mock mock-lg">
-        <div className="mock-top"><span>REVIEW CYCLE</span><span>Q4</span></div>
-        {([["Goals", 80], ["Feedback", 62], ["Sign-off", 35]] as const).map(([k, v]) => (
-          <div className="bar" key={k}><span>{k}</span><b><em style={{ width: `${v}%` }} /></b></div>
-        ))}
-      </div>
-    ),
+    key: "tbn",
+    brand: <img src="/companies/tbn-logo.png" alt="The Beauty Network" className="slide-logo slide-logo-tall" />,
+    title: "The UK's network for beauty professionals.",
+    facts: [["1,000+", "UK beauticians"]],
+    cta: "Visit The Beauty Network",
+    href: "#",
+    art: <img src="/companies/tbn-photo.webp" alt="" loading="lazy" />,
+    photo: true,
   },
   {
     key: "next",
@@ -71,15 +71,16 @@ export function Showcase() {
   const go = (d: number) => {
     const el = track.current;
     const card = el?.children[Math.max(0, Math.min(slides.length - 1, idx + d))] as HTMLElement | undefined;
-    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (el && card && first) el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: "smooth" });
   };
 
   return (
     <section id="companies" className="showcase">
       <div className="wrap showcase-head">
         <h2 className="showcase-title">
-          Software that does one job brilliantly.{" "}
-          <span>Netwisk builds, owns and runs focused companies for people work, compliance and trust.</span>
+          Our companies.{" "}
+          <span>Each one is independent and built around a single problem its customers care about.</span>
         </h2>
         <div className="showcase-ctrl">
           <button type="button" className="arrow-btn" aria-label="Previous" onClick={() => go(-1)} disabled={idx === 0}><Chevron dir="l" /></button>
@@ -93,7 +94,7 @@ export function Showcase() {
             {slides.map((s) => (
               <article key={s.key} className={`slide slide-${s.key}`}>
                 <div className="slide-copy">
-                  <p className="slide-brand">{s.brand}</p>
+                  <div className="slide-brand">{s.brand}</div>
                   <h2>{s.title}</h2>
                   <dl>
                     {s.facts.map(([k, v]) => (
@@ -102,7 +103,7 @@ export function Showcase() {
                   </dl>
                   <a href={s.href} className="btn btn-light btn-sq">{s.cta} <Chevron dir="r" /></a>
                 </div>
-                <div className="slide-art" aria-hidden="true">{s.art}</div>
+                <div className={s.photo ? "slide-art slide-photo" : "slide-art"} aria-hidden="true">{s.art}</div>
               </article>
             ))}
           </div>
