@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { HeroWhisk } from "@/components/HeroWhisk";
 import { Showcase } from "@/components/Showcase";
 import { Portfolio } from "@/components/Portfolio";
+import { Quote } from "@/components/Quote";
 import { Platform, Numbers } from "@/components/Platform";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
@@ -52,6 +53,8 @@ export default function Home() {
         <Platform />
 
         <Numbers />
+
+        <Quote />
 
         <Showcase />
 

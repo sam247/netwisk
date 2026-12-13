@@ -248,6 +248,15 @@ h1, h2, h3 { color: var(--white); margin: 0; }
   .stat-row > div:first-child { border-top: 0; }
 }
 
+/* Quote (Vercel-style) */
+.quote { padding-block: 0 var(--section); }
+.quote-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.quote-logo { height: 84px; width: auto; margin-bottom: 40px; }
+.quote blockquote { margin: 0; max-width: 21em; font-size: clamp(28px, 4.2vw, 60px); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; color: var(--white); text-wrap: balance; }
+.quote-by { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 36px 0 32px; font-size: 16px; }
+.quote-by strong { color: var(--white); font-weight: 500; }
+.quote-by span { color: var(--muted); }
+
 /* Portfolio */
 .portfolio { margin-top: var(--section); border-block: 1px solid var(--line); }
 .portfolio-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px; padding-block: 16px; }
