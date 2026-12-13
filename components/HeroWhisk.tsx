@@ -1,6 +1,6 @@
 const D = "M70 230C130 110 250 70 340 115";
 
-/** The glowing hero whisk: draws in once; a pointer-following light lives in PointerGlow. */
+/** The glowing hero whisk: draws in once; WhiskTilt leans it toward the pointer. */
 export function HeroWhisk() {
   return (
     <div className="hero-art">

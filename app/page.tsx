@@ -1,6 +1,6 @@
 import { Logo } from "@/components/Logo";
 import { HeroWhisk } from "@/components/HeroWhisk";
-import { PointerGlow } from "@/components/PointerGlow";
+import { WhiskTilt } from "@/components/WhiskTilt";
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
@@ -32,7 +32,7 @@ export default function Home() {
       <main>
         <section id="top" className="hero">
           <div className="grid-bg" aria-hidden="true" />
-          <PointerGlow />
+          <WhiskTilt />
           <div className="wrap hero-in">
             <div>
               <p className="pill"><span>Holding company</span>Disclosurely · Appraisal Software</p>

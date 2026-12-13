@@ -48,8 +48,6 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.pointer-glow { position: absolute; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(47,191,122,.34) 0%, rgba(47,191,122,.12) 35%, transparent 65%); opacity: .6; transition: opacity .4s; will-change: transform; }
-.pointer-glow[data-active] { opacity: 1; }
 .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(#141414 1px, transparent 1px), linear-gradient(90deg, #141414 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 70%); }
 .hero-in { position: relative; padding-block: 72px 88px; min-height: 620px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: center; }
 .pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; border: 1px solid #2a2a2a; border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 14px; color: var(--muted); }
@@ -59,8 +57,9 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 .meta { position: relative; display: flex; gap: 40px; flex-wrap: wrap; padding-bottom: 40px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
 
-.hero-art { position: relative; height: 460px; display: flex; align-items: center; justify-content: center; }
-.hero-art svg { position: relative; width: min(100%, 460px); overflow: visible; }
+.hero-art { --px: 0; --py: 0; position: relative; height: 460px; display: flex; align-items: center; justify-content: center; perspective: 900px; }
+.hero-art svg { position: relative; width: min(100%, 460px); overflow: visible; transform: rotateY(calc(var(--px) * 32deg)) rotateX(calc(var(--py) * -26deg)) rotate(calc((var(--px) - var(--py)) * 12deg)) translate(calc(var(--px) * 26px), calc(var(--py) * 20px)); }
+.hero-art .glow { translate: calc(var(--px) * 90px) calc(var(--py) * 70px); }
 .glow, .halo { position: absolute; border-radius: 50%; max-width: 100%; }
 .glow { width: 520px; height: 520px; background: radial-gradient(circle, rgba(47,191,122,.45) 0%, rgba(47,191,122,.12) 35%, transparent 65%); filter: blur(10px); animation: pulse 6s ease-in-out infinite; }
 .halo { width: 480px; height: 480px; background: conic-gradient(from 0deg, transparent, rgba(47,191,122,.22), transparent 30%, transparent 55%, rgba(184,255,217,.14), transparent 80%); filter: blur(30px); animation: spin 14s linear infinite; }
