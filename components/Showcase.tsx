@@ -43,6 +43,22 @@ const slides: Slide[] = [
     photo: true,
   },
   {
+    key: "appraisal",
+    brand: <span className="slide-wordmark">Appraisal Software</span>,
+    title: "Performance reviews that managers actually finish.",
+    facts: [["—", "Customers"], ["—", "Rating"]],
+    cta: "Coming soon",
+    href: "#",
+    art: (
+      <div className="mock mock-lg">
+        <div className="mock-top"><span>REVIEW CYCLE</span><span>Q4</span></div>
+        {([["Goals", 80], ["Feedback", 62], ["Sign-off", 35]] as const).map(([k, v]) => (
+          <div className="bar" key={k}><span>{k}</span><b><em style={{ width: `${v}%` }} /></b></div>
+        ))}
+      </div>
+    ),
+  },
+  {
     key: "next",
     brand: "netwisk",
     title: "Building something focused? It could be next.",
@@ -92,7 +108,7 @@ export function Showcase() {
         <div>
           <div className="slides" ref={track}>
             {slides.map((s) => (
-              <article key={s.key} className={`slide slide-${s.key}`}>
+              <article key={s.key} className={`slide slide-${s.key}${s.key === "next" ? "" : " slide-co"}`}>
                 <div className="slide-copy">
                   <div className="slide-brand">{s.brand}</div>
                   <h2>{s.title}</h2>

@@ -120,6 +120,10 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .slide.slide-tbn dd { color: rgba(0,0,0,.65); }
 .slide-tbn .btn-light { background: #111; color: #f3ece0; }
 .slide-tbn .btn-light:hover { background: #000; }
+.slide-appraisal { background: linear-gradient(135deg, #6d28d9, #3b1a7a); }
+.slide-wordmark { color: var(--white); font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.slide-co::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(160deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,.5) 100%); }
+.slide-co .slide-copy { z-index: 2; }
 .slide-logo { display: block; height: 26px; width: auto; }
 .slide-logo-tall { height: 72px; }
 .slide-photo { padding: 0; background: none; }
