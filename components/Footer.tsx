@@ -5,10 +5,6 @@ const links = [
   { label: "Companies", href: "#companies" },
   { label: "Contact", href: "#contact" },
   { label: "LinkedIn", href: LINKEDIN_URL },
-  { label: "Disclosurely", href: "https://disclosurely.com" },
-  { label: "The Beauty Network", href: "https://thebeautynetworkk.com" },
-  { label: "Peony Community", href: "https://peonycommunity.com" },
-  { label: "HeadLiceChecker", href: "https://headlicechecker.com" },
 ];
 
 export function Footer() {
