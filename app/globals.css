@@ -147,12 +147,22 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 @keyframes travel { from { offset-distance: 0% } to { offset-distance: 100% } }
 @media (max-width: 640px) { .orbit { height: 360px; } .orbit > svg { width: 150px; } .orbit-box { transform: scale(.72); } .hub-hero-in { padding-block: 56px 48px; } }
 
-/* Peony slide */
-.slide-peony { background: #0d0d0d; border: 1px solid #2a2618; }
-.slide-peony-name { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: #e6c98a; }
-.slide-peony .btn-light { background: #e6c98a; color: #141414; }
-.slide-peony .slide-art { background: radial-gradient(circle at 50% 45%, #2a2416, #0d0d0d 70%); }
-.slide-peony-logo { width: min(200px, 50%); height: auto; }
+/* Peony slide: Peony Community's own brand (Sapphire, gold, Libre Baskerville + Raleway) */
+.slide-peony { background: #0d3d59; font-family: "Raleway", var(--sans); }
+.slide-peony::before { background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px); }
+.slide-logo-peony { height: 72px; }
+.slide.slide-peony h2 { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; font-size: clamp(24px, 2.4vw, 34px); max-width: 14em; }
+.slide-peony h2 em { color: #cba763; }
+.slide.slide-peony dt { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; color: #cba763; }
+.slide.slide-peony dd { color: rgba(247,243,242,.78); font-weight: 300; }
+.slide-peony .btn-light { background: #cba763; color: #0d3d59; font-family: "Raleway", var(--sans); font-weight: 600; }
+.slide-peony .btn-light:hover { background: #d8b977; }
+.slide-peony .slide-art { padding: 0; background: none; place-items: end; overflow: hidden; }
+.peony-motif { position: absolute; right: 0; bottom: 0; height: 92%; width: auto; max-width: 90%; }
+.peony-bar { fill: rgba(247,243,242,.07); transform-box: fill-box; transform-origin: bottom; animation: peony-breathe 5s ease-in-out infinite; }
+.peony-tri { fill: #cba763; animation: peony-drift 8s ease-in-out infinite; }
+@keyframes peony-breathe { 50% { transform: scaleY(1.2); } }
+@keyframes peony-drift { 50% { transform: translate(-30px, 0); } }
 
 /* Section header shared by the reel */
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }

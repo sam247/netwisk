@@ -12,7 +12,7 @@ const Chevron = ({ dir }: { dir: "l" | "r" }) => (
 type Slide = {
   key: string;
   brand: React.ReactNode;
-  title: string;
+  title: React.ReactNode;
   facts: [string, string][];
   cta: string;
   href: string;
@@ -43,12 +43,19 @@ const slides: Slide[] = [
   },
   {
     key: "peony",
-    brand: <span className="slide-peony-name">Peony Community</span>,
-    title: "Peony Community.",
-    facts: [],
+    brand: <img src="/companies/peony-logo.svg" alt="Peony Community" className="slide-logo slide-logo-peony" />,
+    title: <>Begin where your <em>soul</em> is, not where the calendar says.</>,
+    facts: [["4", "Seasons, each with its own companion"], ["24", "Guided sessions to grow through"]],
     cta: "Visit peonycommunity.com",
     href: "https://peonycommunity.com",
-    art: <img src="/companies/peony-logo.svg" alt="" className="slide-peony-logo" loading="lazy" />,
+    art: (
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMax meet" className="peony-motif">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x={40 + i * 36} y={260 - i * 40} width="22" height={240 + i * 40} className="peony-bar" style={{ animationDelay: `${i * -0.8}s` }} />
+        ))}
+        <polygon points="440,30 440,530 110,530" className="peony-tri" />
+      </svg>
+    ),
   },
 ];
 
