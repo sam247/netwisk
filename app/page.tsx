@@ -24,7 +24,7 @@ export default function Home() {
           <div className="wrap hub-hero-in">
             <div>
               <h1>
-                Focused software companies.
+                Focused software.
                 <br />
                 Built to last.
               </h1>
