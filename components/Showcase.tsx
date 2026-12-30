@@ -42,6 +42,16 @@ const slides: Slide[] = [
     photo: true,
   },
   {
+    key: "hlc",
+    brand: <img src="/companies/headlicechecker-logo.svg" alt="HeadLiceChecker" className="slide-logo slide-logo-hlc" />,
+    title: "Check for head lice and nits from a photo.",
+    facts: [["Free", "Photo check in your browser"], ["No download", "Works on any phone"]],
+    cta: "Visit headlicechecker.com",
+    href: "https://headlicechecker.com",
+    art: <img src="/companies/headlicechecker-photo.webp" alt="" loading="lazy" />,
+    photo: true,
+  },
+  {
     key: "peony",
     brand: <img src="/companies/peony-logo.svg" alt="Peony Community" className="slide-logo slide-logo-peony" />,
     title: <>Begin where your <em>soul</em> is, not where the calendar says.</>,

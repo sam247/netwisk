@@ -34,9 +34,12 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 600; font-size: 15px; min-height: 44px; padding: 0 18px; transition: background .15s, border-color .15s; }
 .btn:focus-visible, .brand:focus-visible, .nav-links a:focus-visible, .card:focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; }
 .btn-light { background: var(--ink); color: #000; }
-.btn-light:hover { background: var(--white); }
+.btn-light:hover { background: var(--white); box-shadow: 0 0 0 4px rgba(255,255,255,.14), 0 8px 24px rgba(0,0,0,.35); }
 .btn-ghost { border: 1px solid #333; font-weight: 500; }
-.btn-ghost:hover { border-color: #555; }
+.btn-ghost:hover { border-color: #777; background: rgba(255,255,255,.07); color: var(--white); }
+.btn { transition: background .15s, border-color .15s, box-shadow .2s, transform .15s, color .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
 .btn-lg { height: 48px; padding: 0 24px; font-size: 16px; }
 .btn-xl { height: 52px; padding: 0 26px; font-size: 16px; }
 
@@ -56,7 +59,7 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .showcase-title span { color: #7a7a7a; }
 .showcase-ctrl { display: flex; gap: 8px; align-items: center; }
 .arrow-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--white); cursor: pointer; transition: border-color .15s, opacity .15s; }
-.arrow-btn:hover:not(:disabled) { border-color: #444; }
+.arrow-btn:hover:not(:disabled) { border-color: #666; background: #161616; }
 .arrow-btn:disabled { opacity: .35; cursor: default; }
 .btn-sq { border-radius: 6px; }
 .arrow-btn:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
@@ -71,7 +74,7 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .slide.slide-tbn h2, .slide.slide-tbn dt { color: #111; }
 .slide.slide-tbn dd { color: rgba(0,0,0,.65); }
 .slide-tbn .btn-light { background: #111; color: #f3ece0; }
-.slide-tbn .btn-light:hover { background: #000; }
+.slide-tbn .btn-light:hover { background: #000; box-shadow: 0 0 0 4px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.2); }
 .slide-appraisal { background: linear-gradient(135deg, #6d28d9, #3b1a7a); }
 .slide-wordmark { color: var(--white); font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
 .slide-co::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(160deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,.5) 100%); }
@@ -147,6 +150,16 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 @keyframes travel { from { offset-distance: 0% } to { offset-distance: 100% } }
 @media (max-width: 640px) { .orbit { height: 360px; } .orbit > svg { width: 150px; } .orbit-box { transform: scale(.72); } .hub-hero-in { padding-block: 56px 48px; } }
 
+/* HeadLiceChecker slide: its own brand (teal, Manrope) */
+.slide-hlc { background: #dcecee; color: #121212; font-family: "Manrope Variable", var(--sans); }
+.slide-hlc::before { background-image: radial-gradient(rgba(63,138,143,.22) 1px, transparent 1px); }
+.slide-logo-hlc { height: 34px; }
+.slide.slide-hlc h2, .slide.slide-hlc dt { color: #121212; font-weight: 700; letter-spacing: -.03em; }
+.slide.slide-hlc dd { color: rgba(18,18,18,.68); }
+.slide-hlc .btn-light { background: #3f8a8f; color: #fff; font-family: "Manrope Variable", var(--sans); font-weight: 700; }
+.slide-hlc .btn-light:hover { background: #33767a; box-shadow: 0 0 0 4px rgba(63,138,143,.2), 0 8px 24px rgba(0,0,0,.18); }
+.slide-co.slide-hlc::after { background: linear-gradient(160deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 60%, rgba(0,0,0,.18) 100%); }
+
 /* Peony slide: Peony Community's own brand (Sapphire, gold, Libre Baskerville + Raleway) */
 .slide-peony { background: #0d3d59; font-family: "Raleway", var(--sans); }
 .slide-peony::before { background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px); }
@@ -156,7 +169,7 @@ h1, h2, h3 { color: var(--white); margin: 0; }
 .slide.slide-peony dt { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; color: #cba763; }
 .slide.slide-peony dd { color: rgba(247,243,242,.78); font-weight: 300; }
 .slide-peony .btn-light { background: #cba763; color: #0d3d59; font-family: "Raleway", var(--sans); font-weight: 600; }
-.slide-peony .btn-light:hover { background: #d8b977; }
+.slide-peony .btn-light:hover { background: #d8b977; box-shadow: 0 0 0 4px rgba(203,167,99,.25), 0 8px 24px rgba(0,0,0,.3); }
 .slide-peony .slide-art { padding: 0; background: none; place-items: end; overflow: hidden; }
 .peony-motif { position: absolute; right: 0; bottom: 0; height: 92%; width: auto; max-width: 90%; }
 .peony-bar { fill: rgba(247,243,242,.07); transform-box: fill-box; transform-origin: bottom; animation: peony-breathe 5s ease-in-out infinite; }
