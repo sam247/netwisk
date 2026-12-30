@@ -1,4 +1,4 @@
-/** Vercel-style centred customer quote. Demo copy for now. */
+/** Centred customer quote from Peony Community. */
 export function Quote() {
   return (
     <section className="quote">
@@ -9,8 +9,7 @@ export function Quote() {
           “Netwisk gave us the platform and the focus to grow without the overhead. It’s rare to find a partner that
           builds this carefully and this quickly.”
         </blockquote>
-        <p className="quote-by"><strong>Jane Doe</strong><span>Founder, Peony Community</span></p>
-        <a href="#companies" className="btn btn-ghost">See our companies</a>
+        <p className="quote-by"><strong>Alice Bromwich</strong><span>Founder, Peony Community</span></p>
       </div>
     </section>
   );
