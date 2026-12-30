@@ -15,6 +15,7 @@ export function ContactModal({
   showLink = false,
   messageLabel = "Message",
   messagePlaceholder = "What would you like to talk about?",
+  formName = "contact",
   children,
 }: {
   label: string;
@@ -26,6 +27,7 @@ export function ContactModal({
   showLink?: boolean;
   messageLabel?: string;
   messagePlaceholder?: string;
+  formName?: string;
   children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -57,6 +59,7 @@ export function ContactModal({
               messageLabel={messageLabel}
               messagePlaceholder={messagePlaceholder}
               submitLabel="Send"
+              formName={formName}
             />
           )}
         </div>

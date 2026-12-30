@@ -28,6 +28,21 @@ function loadTurnstile(): Promise<Turnstile> {
   });
 }
 
+/** Page and campaign details sent with each lead, for filtering in the CRM. */
+function attribution() {
+  const out: Record<string, string> = {
+    landing_page: window.location.href,
+    hostname: window.location.hostname,
+  };
+  if (document.referrer) out.referrer = document.referrer;
+  const q = new URLSearchParams(window.location.search);
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "msclkid"]) {
+    const v = q.get(k);
+    if (v) out[k] = v;
+  }
+  return out;
+}
+
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -45,6 +60,7 @@ export function EnquiryForm({
   messageLabel = "Where's it at?",
   messagePlaceholder = "Users, revenue, what you've tried so far…",
   submitLabel = "Send it over",
+  formName = "built-something",
 }: {
   topics?: Topic[];
   defaultTopic?: Topic;
@@ -52,6 +68,7 @@ export function EnquiryForm({
   messageLabel?: string;
   messagePlaceholder?: string;
   submitLabel?: string;
+  formName?: string;
 }) {
   const id = useId();
   const widgetEl = useRef<HTMLDivElement>(null);
@@ -102,8 +119,10 @@ export function EnquiryForm({
           company: f.get("company"),
           link: f.get("link"),
           message: f.get("message"),
-          website: f.get("website"),
+          website: f.get("website") ?? "",
+          form_name: formName,
           token,
+          ...attribution(),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
