@@ -6,7 +6,8 @@ const Arrow = () => (
   </svg>
 );
 
-export const LINKEDIN_URL = "https://www.linkedin.com/company/netwisk";
+import { LINKEDIN_URL } from "@/components/Footer";
+export { LINKEDIN_URL };
 
 /**
  * Recent LinkedIn posts. Edit this list as you post: each card links to the post on LinkedIn.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Header } from "@/components/Header";
 import { HeroOrbit, MiniWhisk } from "@/components/HeroOrbit";
 import { Showcase } from "@/components/Showcase";
@@ -5,6 +6,7 @@ import { Quote } from "@/components/Quote";
 import { LinkedInReel } from "@/components/LinkedInReel";
 import { WhiskTilt } from "@/components/WhiskTilt";
 import { Footer } from "@/components/Footer";
+import { ContactModal } from "@/components/ContactModal";
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
@@ -33,7 +35,7 @@ export default function Home() {
               </p>
               <div className="actions">
                 <a href="#companies" className="btn btn-light btn-lg">See our companies <Arrow /></a>
-                <a href="#contact" className="btn btn-ghost btn-lg">Talk to us</a>
+                <Link href="/built-something" className="btn btn-ghost btn-lg">Built something?</Link>
               </div>
             </div>
             <HeroOrbit />
@@ -58,7 +60,7 @@ export default function Home() {
             </h2>
             <p className="lead">Selling a software business, looking to partner, or just want to talk. We read everything.</p>
             <div className="actions">
-              <a href="mailto:hello@netwisk.com" className="btn btn-light btn-lg">hello@netwisk.com <Arrow /></a>
+              <ContactModal label="Get in touch" title="Get in touch" intro="Selling, partnering or just saying hello. Tell us a little and we'll get back to you."><Arrow /></ContactModal>
               <a href="#companies" className="btn btn-ghost btn-lg">See our companies</a>
             </div>
           </div>

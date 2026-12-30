@@ -1,20 +1,22 @@
+import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { LINKEDIN_URL } from "@/components/LinkedInReel";
 
-const links = [
-  { label: "Companies", href: "#companies" },
-  { label: "Contact", href: "#contact" },
-  { label: "LinkedIn", href: LINKEDIN_URL },
-];
+export const LINKEDIN_URL = "https://www.linkedin.com/company/netwisk";
+export const INSTAGRAM_URL = "https://www.instagram.com/netwisk";
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-row">
-        <a href="#top" className="brand" aria-label="Netwisk home"><Logo height={20} animate={false} /></a>
-        <nav className="footer-links" aria-label="Footer">
-          {links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
-        </nav>
+        <div className="footer-brand">
+          <Link href="/" className="brand" aria-label="Netwisk home"><Logo height={20} animate={false} /></Link>
+          <a href={LINKEDIN_URL} className="social" aria-label="Netwisk on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+          </a>
+          <a href={INSTAGRAM_URL} className="social" aria-label="Netwisk on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+          </a>
+        </div>
         <span>© 2026 Netwisk Ltd. All rights reserved.</span>
       </div>
     </footer>
